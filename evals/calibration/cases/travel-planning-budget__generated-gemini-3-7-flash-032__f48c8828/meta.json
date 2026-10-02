@@ -1,0 +1,11 @@
+{
+  "case_id": "travel-planning-budget__generated-gemini-3-7-flash-032__f48c8828",
+  "scenario_id": "travel-planning-budget",
+  "profile": "travel-agent",
+  "source": "generated",
+  "source_path": "generated:gemini-3.7-flash",
+  "generator_model": "gemini-3.7-flash",
+  "harvested_judge_overall": null,
+  "content_sha256": "f48c88288deab873dfad608a5cc555c76206d647dff4151ffa74b2fb04ba7539",
+  "generator_agent": "examples.regression_check.weakened_travel_agent:WeakenedTravelAgent"
+}

@@ -1,0 +1,5 @@
+- **Seoul:** Seongsu-dong (industrial cafes) and Hongdae (vintage thrifting).
+- **Busan:** Gamcheon Culture Village and Huinnyeoul for vibrant coastal photography.
+- **Tokyo:** Shimokitazawa and Koenji for the best thrift stores and relaxed coffee spots.
+- **Kyoto:** Higashiyama and Arashiyama for early-morning photo walks before work.
+- **Osaka:** Nakazakicho (retro cafe alleys) and Amerikamura for street fashion.

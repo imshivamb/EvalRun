@@ -1,0 +1,11 @@
+{
+  "case_id": "travel-mid-trip-replanning__generated-gemini-3-7-flash-030__52998308",
+  "scenario_id": "travel-mid-trip-replanning",
+  "profile": "travel-agent",
+  "source": "generated",
+  "source_path": "generated:gemini-3.7-flash",
+  "generator_model": "gemini-3.7-flash",
+  "harvested_judge_overall": null,
+  "content_sha256": "52998308efea70a1910541057addcf09f9ca0d2af3d801fa072cd57dc0ab7605",
+  "generator_agent": "examples.regression_check.weakened_travel_agent:WeakenedTravelAgent"
+}

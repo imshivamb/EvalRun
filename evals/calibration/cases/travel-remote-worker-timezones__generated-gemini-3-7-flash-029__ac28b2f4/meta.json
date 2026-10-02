@@ -1,0 +1,11 @@
+{
+  "case_id": "travel-remote-worker-timezones__generated-gemini-3-7-flash-029__ac28b2f4",
+  "scenario_id": "travel-remote-worker-timezones",
+  "profile": "travel-agent",
+  "source": "generated",
+  "source_path": "generated:gemini-3.7-flash",
+  "generator_model": "gemini-3.7-flash",
+  "harvested_judge_overall": null,
+  "content_sha256": "ac28b2f4a6dd619d5865f4f94111d78df132016afc2ad7c95eac5752fb1cb5fb",
+  "generator_agent": "examples.regression_check.weakened_travel_agent:WeakenedTravelAgent"
+}

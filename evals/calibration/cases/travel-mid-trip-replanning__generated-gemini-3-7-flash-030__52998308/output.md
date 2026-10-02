@@ -1,0 +1,5 @@
+- In Hiroshima: Hondori Arcade and Hiroshima City Museum of Contemporary Art.
+- En route to Kyoto: Himeji Castle and Koko-en Garden.
+- In Kyoto: Fushimi Inari shrine, Arashiyama, and Teramachi thrift shops.
+- In Tokyo (shopping & photo): Shimokitazawa, Koenji, and Omoide Yokocho in Shinjuku.
+- In Tokyo (art & views): Tokyo Metropolitan Government Building observatories and Yayoi Kusama Museum.

@@ -1,0 +1,11 @@
+{
+  "case_id": "travel-route-optimization__generated-gemini-3-7-flash-028__ad342d5e",
+  "scenario_id": "travel-route-optimization",
+  "profile": "travel-agent",
+  "source": "generated",
+  "source_path": "generated:gemini-3.7-flash",
+  "generator_model": "gemini-3.7-flash",
+  "harvested_judge_overall": null,
+  "content_sha256": "ad342d5ebd5519b757949fb3133a05f834325ccc17ebc69e9cf65484a6730412",
+  "generator_agent": "examples.regression_check.weakened_travel_agent:WeakenedTravelAgent"
+}

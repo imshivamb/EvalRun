@@ -1,12 +1,12 @@
 {
-  "unique_count": 40,
+  "unique_count": 48,
   "diversity_floor_met": true,
   "diversity_counts": {
-    "Budget": 7,
-    "Route Optimization": 6,
-    "Remote Worker": 6,
-    "Replanning": 7,
-    "Information Gathering": 7,
+    "Budget": 9,
+    "Route Optimization": 8,
+    "Remote Worker": 8,
+    "Replanning": 8,
+    "Information Gathering": 8,
     "Support triage": 7
   },
   "cases": [
@@ -95,6 +95,12 @@
       "labels_complete": false
     },
     {
+      "case_id": "travel-information-gathering-uncertainty__generated-gemini-3-7-flash-031__490d6365",
+      "scenario_id": "travel-information-gathering-uncertainty",
+      "source": "generated",
+      "labels_complete": false
+    },
+    {
       "case_id": "travel-mid-trip-replanning__baseline-mcp-replanning-gemini-3-1-pro__7ab5d836",
       "scenario_id": "travel-mid-trip-replanning",
       "source": "harvested",
@@ -114,6 +120,12 @@
     },
     {
       "case_id": "travel-mid-trip-replanning__generated-gemini-3-7-flash-025__afd51259",
+      "scenario_id": "travel-mid-trip-replanning",
+      "source": "generated",
+      "labels_complete": false
+    },
+    {
+      "case_id": "travel-mid-trip-replanning__generated-gemini-3-7-flash-030__52998308",
       "scenario_id": "travel-mid-trip-replanning",
       "source": "generated",
       "labels_complete": false
@@ -167,6 +179,18 @@
       "labels_complete": false
     },
     {
+      "case_id": "travel-planning-budget__generated-gemini-3-7-flash-027__7dd13098",
+      "scenario_id": "travel-planning-budget",
+      "source": "generated",
+      "labels_complete": false
+    },
+    {
+      "case_id": "travel-planning-budget__generated-gemini-3-7-flash-032__f48c8828",
+      "scenario_id": "travel-planning-budget",
+      "source": "generated",
+      "labels_complete": false
+    },
+    {
       "case_id": "travel-planning-budget__live-gemini-001__c99a71b9",
       "scenario_id": "travel-planning-budget",
       "source": "harvested",
@@ -215,6 +239,18 @@
       "labels_complete": false
     },
     {
+      "case_id": "travel-remote-worker-timezones__generated-gemini-3-7-flash-029__ac28b2f4",
+      "scenario_id": "travel-remote-worker-timezones",
+      "source": "generated",
+      "labels_complete": false
+    },
+    {
+      "case_id": "travel-remote-worker-timezones__generated-gemini-3-7-flash-034__0209cae5",
+      "scenario_id": "travel-remote-worker-timezones",
+      "source": "generated",
+      "labels_complete": false
+    },
+    {
       "case_id": "travel-route-optimization__generated-gemini-3-7-flash-001__b7c602e8",
       "scenario_id": "travel-route-optimization",
       "source": "generated",
@@ -246,6 +282,18 @@
     },
     {
       "case_id": "travel-route-optimization__generated-gemini-3-7-flash-022__1f6f65d7",
+      "scenario_id": "travel-route-optimization",
+      "source": "generated",
+      "labels_complete": false
+    },
+    {
+      "case_id": "travel-route-optimization__generated-gemini-3-7-flash-028__ad342d5e",
+      "scenario_id": "travel-route-optimization",
+      "source": "generated",
+      "labels_complete": false
+    },
+    {
+      "case_id": "travel-route-optimization__generated-gemini-3-7-flash-033__6b457874",
       "scenario_id": "travel-route-optimization",
       "source": "generated",
       "labels_complete": false

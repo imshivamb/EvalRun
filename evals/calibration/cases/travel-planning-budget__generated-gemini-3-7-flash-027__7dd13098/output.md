@@ -1,0 +1,4 @@
+- **Seoul:** Base in Hongdae; explore Seongsu-dong for cafés and Dongmyo for thrifting.
+- **Tokyo:** Stay in Shimokitazawa or Koenji for vintage fashion, indie coffee, and great street photography.
+- **Kyoto & Osaka:** Check out Nakazakicho’s retro alleys and Uji’s quiet tea culture.
+- **Fukuoka:** A relaxed, walkable hub perfect for remote work and local food culture.
