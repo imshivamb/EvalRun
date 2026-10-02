@@ -151,6 +151,85 @@ def generate_cases(
     return result
 
 
+def generate_extra_cases(
+    dest: Path,
+    scenarios_root: Path,
+    run_agent: AgentRunner,
+    generator_model: str,
+    generator_agent: str,
+    scenario_ids: List[str],
+    count: int,
+    target_max: int = TARGET_MAX_DEFAULT,
+) -> Dict[str, Any]:
+    """Append ``count`` more unique outputs from one agent, cycling through ``scenario_ids``.
+
+    Used to widen the corpus's quality range (for example with a deliberately
+    weakened agent). The agent is recorded only in meta.json, which the
+    labeling helper never reads, so labeling stays blind to it. Stops at
+    ``target_max`` cases or after repeated duplicates or failures.
+    """
+    if count < 1:
+        raise ValueError("count must be at least 1")
+    if not scenario_ids:
+        raise ValueError("at least one scenario id is required")
+    dest = Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    scenario_files = index_scenarios(scenarios_root)
+    missing = [sid for sid in scenario_ids if sid not in scenario_files]
+    if missing:
+        raise FileNotFoundError(f"No scenario markdown for: {missing}")
+
+    seen = _existing_hashes(dest)
+    unique_count = int(rebuild_manifest(dest)["unique_count"])
+    seq = _generated_count(dest)
+    added: List[str] = []
+    failed_attempts: List[str] = []
+    attempts = 0
+    max_attempts = count + MAX_DUPLICATE_ATTEMPTS * len(scenario_ids)
+
+    while len(added) < count and unique_count < target_max and attempts < max_attempts:
+        scenario_id = scenario_ids[attempts % len(scenario_ids)]
+        attempts += 1
+        prompt = extract_user_prompt(scenario_files[scenario_id].read_text(encoding="utf-8"))
+        try:
+            output_text = run_agent(scenario_id, prompt)
+        except Exception:
+            failed_attempts.append(scenario_id)
+            continue
+        if not isinstance(output_text, str) or not output_text.strip():
+            failed_attempts.append(scenario_id)
+            continue
+        digest = content_sha256(output_text)
+        if digest in seen:
+            failed_attempts.append(scenario_id)
+            continue
+        seq += 1
+        model_slug = generator_model.replace("/", "-").replace(".", "-")
+        source_tag = f"generated-{model_slug}-{seq:03d}"
+        record = HarvestedRecord(
+            case_id=make_case_id(scenario_id, source_tag, digest),
+            scenario_id=scenario_id,
+            profile=SCENARIO_PROFILES.get(scenario_id, "travel-agent"),
+            source_tag=source_tag,
+            source_path=f"generated:{generator_model}",
+            generator_model=generator_model,
+            harvested_judge_overall=None,
+            output_text=output_text,
+            content_sha256=digest,
+            source="generated",
+            generator_agent=generator_agent,
+        )
+        write_corpus([record], dest, scenarios_root=scenarios_root)
+        seen.add(digest)
+        unique_count += 1
+        added.append(record.case_id)
+
+    result = rebuild_manifest(dest)
+    result["added_case_ids"] = added
+    result["failed_attempts"] = failed_attempts
+    return result
+
+
 def _existing_hashes(dest: Path) -> Set[str]:
     hashes: Set[str] = set()
     cases_root = dest / "cases"

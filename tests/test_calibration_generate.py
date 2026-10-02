@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from framework.calibration.generate import generate_cases
+from framework.calibration.generate import generate_cases, generate_extra_cases
 from framework.calibration.harvest import DIVERSITY_BUCKETS, harvest_records
 from framework.calibration.store import write_corpus
 
@@ -136,3 +136,52 @@ class TestCalibrationGenerate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCalibrationGenerateExtra(unittest.TestCase):
+    def setUp(self):
+        self.temp_dir = Path(tempfile.mkdtemp())
+        self.scenarios = self.temp_dir / "evals" / "scenarios"
+        self.dest = self.temp_dir / "evals" / "calibration"
+        _seed_scenarios(self.scenarios)
+
+    def tearDown(self):
+        shutil.rmtree(self.temp_dir)
+
+    def _run(self, count, scenario_ids, outputs, target_max=60):
+        replies = iter(outputs)
+        return generate_extra_cases(
+            dest=self.dest,
+            scenarios_root=self.scenarios,
+            run_agent=lambda scenario_id, prompt: next(replies),
+            generator_model="model-x",
+            generator_agent="examples.weak:WeakAgent",
+            scenario_ids=scenario_ids,
+            count=count,
+            target_max=target_max,
+        )
+
+    def test_adds_cases_cycling_scenarios_and_records_agent_only_in_meta(self):
+        ids = ["travel-planning-budget", "travel-route-optimization"]
+        result = self._run(3, ids, ["one", "two", "three"])
+        self.assertEqual(len(result["added_case_ids"]), 3)
+        scenarios = []
+        for case_id in result["added_case_ids"]:
+            self.assertNotIn("weak", case_id.lower())
+            meta = json.loads((self.dest / "cases" / case_id / "meta.json").read_text())
+            self.assertEqual(meta["generator_agent"], "examples.weak:WeakAgent")
+            scenarios.append(meta["scenario_id"])
+        self.assertEqual(scenarios, ids + ids[:1])
+
+    def test_duplicates_are_skipped(self):
+        result = self._run(2, ["travel-planning-budget"], ["same", "same", "other"])
+        self.assertEqual(len(result["added_case_ids"]), 2)
+        self.assertEqual(result["failed_attempts"], ["travel-planning-budget"])
+
+    def test_stops_at_the_cap(self):
+        result = self._run(5, ["travel-planning-budget"], ["a", "b", "c"], target_max=2)
+        self.assertEqual(len(result["added_case_ids"]), 2)
+
+    def test_unknown_scenario_is_rejected(self):
+        with self.assertRaises(FileNotFoundError):
+            self._run(1, ["no-such-scenario"], ["x"])

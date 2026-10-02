@@ -6,8 +6,8 @@ from argparse import Namespace
 from pathlib import Path
 from typing import Any, Callable, Dict
 
-from framework.calibration.generate import generate_cases
-from framework.calibration.harvest import harvest_records
+from framework.calibration.generate import generate_cases, generate_extra_cases
+from framework.calibration.harvest import DIVERSITY_BUCKETS, harvest_records
 from framework.calibration.label_server import (
     CorpusIncompleteError,
     run_label_server,
@@ -64,6 +64,12 @@ def generate_calibration_command(args: Namespace) -> int:
     except Exception as exc:
         print(f"Error initializing generator model: {exc}", file=sys.stderr)
         return 2
+    if getattr(args, "agent", None):
+        return _generate_extra(args, llm, resolve_agent, dest, scenarios_root)
+    if getattr(args, "count", None) is not None or getattr(args, "scenario_id", None):
+        print("Error: --count and --scenario-id require --agent.", file=sys.stderr)
+        return 2
+
     run_agent = _agent_runner(llm, resolve_agent)
     result = generate_cases(
         dest=dest,
@@ -88,6 +94,44 @@ def generate_calibration_command(args: Namespace) -> int:
         return 2
     print("[evalrun] Corpus is ready for blinded labeling.")
     return 0
+
+
+def _generate_extra(args: Namespace, llm: Any, resolve_agent, dest: Path, scenarios_root: Path) -> int:
+    """Add --count cases from one named agent, recorded only in meta.json."""
+    if not args.count or args.count < 1:
+        print("Error: --agent needs --count of at least 1.", file=sys.stderr)
+        return 2
+    try:
+        agent = resolve_agent(args.agent, llm)
+    except Exception as exc:
+        print(f"Error resolving agent '{args.agent}': {exc}", file=sys.stderr)
+        return 2
+
+    def run_agent(scenario_id: str, prompt: str) -> str:
+        kwargs = {}
+        if "planning_mode" in inspect.signature(agent.run).parameters:
+            kwargs["planning_mode"] = "closed_world_evaluation"
+        output = agent.run(prompt, **kwargs)
+        return getattr(output, "content", str(output))
+
+    try:
+        result = generate_extra_cases(
+            dest=dest,
+            scenarios_root=scenarios_root,
+            run_agent=run_agent,
+            generator_model=args.model,
+            generator_agent=args.agent,
+            scenario_ids=args.scenario_id or list(DIVERSITY_BUCKETS),
+            count=args.count,
+        )
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+    print(f"[evalrun] Added {len(result['added_case_ids'])} cases from {args.agent}.")
+    print(f"[evalrun] Unique calibration cases: {result['unique_count']}")
+    if result["failed_attempts"]:
+        print(f"[evalrun] Failed or duplicate attempts: {result['failed_attempts']}", file=sys.stderr)
+    return 0 if len(result["added_case_ids"]) == args.count else 1
 
 
 def _agent_runner(llm: Any, resolve_agent: Callable[..., Any]) -> Callable[[str, str], str]:

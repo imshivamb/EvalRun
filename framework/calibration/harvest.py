@@ -46,6 +46,7 @@ class HarvestedRecord:
     output_text: str
     content_sha256: str
     source: str = "harvested"
+    generator_agent: Optional[str] = None
 
 
 def index_scenarios(scenarios_root: Path) -> Dict[str, Path]:

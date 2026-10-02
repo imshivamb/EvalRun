@@ -43,6 +43,8 @@ def write_corpus(
             "harvested_judge_overall": record.harvested_judge_overall,
             "content_sha256": record.content_sha256,
         }
+        if record.generator_agent:
+            meta["generator_agent"] = record.generator_agent
         (case_dir / "meta.json").write_text(
             json.dumps(meta, indent=2) + "\n", encoding="utf-8"
         )

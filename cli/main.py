@@ -366,6 +366,24 @@ def create_parser() -> argparse.ArgumentParser:
         default=None,
         help="API key; defaults to OPENAI_API_KEY",
     )
+    generate_parser.add_argument(
+        "--agent",
+        type=str,
+        default=None,
+        help="Add cases from this agent ('module:Class') instead of the built-in agents; needs --count",
+    )
+    generate_parser.add_argument(
+        "--count",
+        type=int,
+        default=None,
+        help="With --agent: number of extra unique cases to add (corpus cap 60)",
+    )
+    generate_parser.add_argument(
+        "--scenario-id",
+        action="append",
+        default=None,
+        help="With --agent: scenario id to run (repeatable; default: all calibration scenarios)",
+    )
 
     label_parser = subparsers.add_parser(
         "label-calibration",
